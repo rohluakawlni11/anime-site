@@ -1,117 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anime Site</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Hub</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background: #0f172a;
-            color: white;
-        }
+<style>
+body {
+    margin: 0;
+    background: #020617;
+    color: white;
+    font-family: Arial;
+}
 
-        header {
-            background: #1e293b;
-            padding: 15px;
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-        }
+header {
+    background: #020617;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+}
 
-        .container {
-            padding: 20px;
-        }
+.search {
+    padding: 10px;
+    width: 90%;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
 
-        .upload {
-            margin-bottom: 20px;
-        }
+.container {
+    padding: 15px;
+}
 
-        input, button {
-            padding: 10px;
-            margin: 5px;
-        }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+    gap: 10px;
+}
 
-        .anime-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 15px;
-        }
+.card {
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
 
-        .card {
-            background: #1e293b;
-            padding: 10px;
-            border-radius: 10px;
-            cursor: pointer;
-        }
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
 
-        .card img {
-            width: 100%;
-            border-radius: 10px;
-        }
+.card p {
+    padding: 5px;
+    font-size: 14px;
+}
 
-        .player {
-            margin-top: 20px;
-        }
+.player video {
+    width: 100%;
+    margin-top: 10px;
+}
 
-        video {
-            width: 100%;
-            max-height: 300px;
-        }
-    </style>
+.episodes button {
+    margin: 5px;
+    padding: 8px;
+    background: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
 </head>
 
 <body>
 
-<header>Anime Streaming Site</header>
+<header>🔥 Anime Hub</header>
+
+<input class="search" placeholder="Search anime...">
 
 <div class="container">
 
-    <div class="upload">
-        <input type="text" id="title" placeholder="Anime Title">
-        <input type="file" id="image">
-        <input type="file" id="video">
-        <button onclick="addAnime()">Upload</button>
-    </div>
+<div id="animeList" class="grid"></div>
 
-    <div class="anime-list" id="animeList"></div>
+<div class="player">
+    <video id="player" controls></video>
+</div>
 
-    <div class="player">
-        <video id="videoPlayer" controls></video>
-    </div>
+<div id="episodes" class="episodes"></div>
 
 </div>
 
 <script>
-function addAnime() {
-    let title = document.getElementById("title").value;
-    let image = document.getElementById("image").files[0];
-    let video = document.getElementById("video").files[0];
-
-    if (!title || !image || !video) {
-        alert("Fill all fields");
-        return;
+let animeData = {
+    "Naruto": {
+        image: "https://via.placeholder.com/150",
+        episodes: [
+            "https://www.w3schools.com/html/mov_bbb.mp4",
+            "https://www.w3schools.com/html/movie.mp4"
+        ]
     }
+};
 
-    let imageURL = URL.createObjectURL(image);
-    let videoURL = URL.createObjectURL(video);
+function loadAnime() {
+    let list = document.getElementById("animeList");
+    list.innerHTML = "";
 
-    let card = document.createElement("div");
-    card.className = "card";
+    for (let title in animeData) {
+        let card = document.createElement("div");
+        card.className = "card";
 
-    card.innerHTML = `
-        <img src="${imageURL}">
-        <p>${title}</p>
-    `;
+        card.innerHTML = `
+            <img src="${animeData[title].image}">
+            <p>${title}</p>
+        `;
 
-    card.onclick = () => {
-        document.getElementById("videoPlayer").src = videoURL;
-    };
+        card.onclick = () => showEpisodes(title);
 
-    document.getElementById("animeList").appendChild(card);
+        list.appendChild(card);
+    }
 }
+
+function showEpisodes(title) {
+    let epDiv = document.getElementById("episodes");
+    epDiv.innerHTML = "";
+
+    animeData[title].episodes.forEach((ep, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = "Episode " + (i + 1);
+
+        btn.onclick = () => {
+            document.getElementById("player").src = ep;
+        };
+
+        epDiv.appendChild(btn);
+    });
+}
+
+loadAnime();
 </script>
 
 </body>
