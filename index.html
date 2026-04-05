@@ -1,41 +1,49 @@
-lml>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>My Anime Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Site</title>
 
     <style>
         body {
-            background-color: #141414;
-            color: white;
+            margin: 0;
             font-family: Arial;
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 15px;
             text-align: center;
-        }
-
-        h1 {
-            color: red;
-        }
-
-        .player {
-            margin-top: 20px;
-        }
-
-        video {
-            border: 3px solid white;
+            font-size: 22px;
+            font-weight: bold;
         }
 
         .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 20px;
+            padding: 20px;
+        }
+
+        .upload {
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .anime-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
         }
 
         .card {
-            margin: 10px;
-            background: #222;
+            background: #1e293b;
             padding: 10px;
             border-radius: 10px;
-            width: 150px;
             cursor: pointer;
         }
 
@@ -44,48 +52,65 @@ lml>
             border-radius: 10px;
         }
 
-        .card:hover {
-            background: #333;
+        .player {
+            margin-top: 20px;
+        }
+
+        video {
+            width: 100%;
+            max-height: 300px;
         }
     </style>
-
 </head>
 
 <body>
 
-<h1>🔥 My Anime World 🔥</h1>
-<p>Click an episode to watch 🎬</p>
-
-<div class="player">
-    <video id="player" width="300" controls>
-        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-    </video>
-</div>
+<header>Anime Streaming Site</header>
 
 <div class="container">
 
-    <div class="card" onclick="playVideo('anime1.mp4')">
-        <img src="thumb1.jpg">
-        <p>Episode 1</p>
+    <div class="upload">
+        <input type="text" id="title" placeholder="Anime Title">
+        <input type="file" id="image">
+        <input type="file" id="video">
+        <button onclick="addAnime()">Upload</button>
     </div>
 
-    <div class="card" onclick="playVideo('anime2.mp4')">
-        <img src="thumb2.jpg">
-        <p>Episode 2</p>
-    </div>
+    <div class="anime-list" id="animeList"></div>
 
-    <div class="card" onclick="playVideo('anime3.mp4')">
-        <img src="thumb3.jpg">
-        <p>Episode 3</p>
+    <div class="player">
+        <video id="videoPlayer" controls></video>
     </div>
 
 </div>
 
 <script>
-function playVideo(file) {
-    var player = document.getElementById("player");
-    player.src = file;
-    player.play();
+function addAnime() {
+    let title = document.getElementById("title").value;
+    let image = document.getElementById("image").files[0];
+    let video = document.getElementById("video").files[0];
+
+    if (!title || !image || !video) {
+        alert("Fill all fields");
+        return;
+    }
+
+    let imageURL = URL.createObjectURL(image);
+    let videoURL = URL.createObjectURL(video);
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <img src="${imageURL}">
+        <p>${title}</p>
+    `;
+
+    card.onclick = () => {
+        document.getElementById("videoPlayer").src = videoURL;
+    };
+
+    document.getElementById("animeList").appendChild(card);
 }
 </script>
 
